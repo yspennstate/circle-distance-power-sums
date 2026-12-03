@@ -1,0 +1,5 @@
+n = 3: delta = 9.06e-13, spread 2.66e-14 <= S = 3.97e-11, E = 1.19e-10 < 1/(1+2m^2) = 0.111, max point-vertex distance 2.16e-14 <= 1.79e-10
+n = 5: delta = 7.24e-13, spread 5.92e-16 <= S = 1.31e-11, E = 9.14e-11 < 1/(1+2m^2) = 0.0303, max point-vertex distance 2.37e-16 <= 1.43e-10
+n = 7: delta = 1.84e-13, spread 1.19e-17 <= S = 1.56e-12, E = 1.71e-11 < 1/(1+2m^2) = 0.0137, max point-vertex distance 2.95e-18 <= 2.78e-11
+n = 9: delta = 9.64e-14, spread 1.84e-19 <= S = 4.39e-13, E = 6.58e-12 < 1/(1+2m^2) = 0.00775, max point-vertex distance 3.45e-20 <= 1.09e-11
+pairing checks passed

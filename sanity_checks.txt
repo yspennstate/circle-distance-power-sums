@@ -1,0 +1,9 @@
+regime ab <= A, n = 19..40, 4400 radii x 721 angles: min W = 7.617e-03 (must be > 0)
+n = 6: grid minimum of 1 + eta^m L - (1 - eta^m)/128 = 1.480e-02
+n = 12: grid minimum of 1 + eta^m L - (1 - eta^m)/128 = 1.751e-02
+n = 18: grid minimum of 1 + eta^m L - (1 - eta^m)/128 = 3.575e-03
+n =  5, eps = 1e-07: delta = 3.21e-04, spread = 3.16e-07 <= S = 5.79e-03; E = 4.05e-02 too large for the pairing statement
+n =  7, eps = 1e-08: delta = 2.36e-03, spread = 6.71e-08 <= S = 1.99e-02; E = 2.19e-01 too large for the pairing statement
+n = 12, eps = 1e-09: delta = 2.44e+00, spread = 1.46e-08 <= S = 5.02e+00; E = 1.05e+02 too large for the pairing statement
+n =  5, eps = 1e-03: delta = 3.27e+00, spread = 3.65e-03 <= S = 5.87e+01; E = 4.11e+02 too large for the pairing statement
+all sanity checks passed

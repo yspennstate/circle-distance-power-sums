@@ -1,0 +1,18 @@
+n= 2 independent rational boxes=1
+n= 3 independent rational boxes=3
+n= 4 independent rational boxes=11
+n= 5 independent rational boxes=25
+n= 6 independent rational boxes=43
+n= 7 independent rational boxes=67
+n= 8 independent rational boxes=89
+n= 9 independent rational boxes=121
+n=10 independent rational boxes=175
+n=11 independent rational boxes=257
+n=12 independent rational boxes=339
+n=13 independent rational boxes=449
+n=14 independent rational boxes=581
+n=15 independent rational boxes=753
+n=16 independent rational boxes=977
+n=17 independent rational boxes=1225
+n=18 independent rational boxes=1737
+rc=0

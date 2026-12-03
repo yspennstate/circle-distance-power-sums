@@ -1,0 +1,18 @@
+n= 2 boxes=     1 smallest split width=1
+n= 3 boxes=     1 smallest split width=1
+n= 4 boxes=     9 smallest split width=1/4
+n= 5 boxes=    11 smallest split width=1/4
+n= 6 boxes=    25 smallest split width=1/8
+n= 7 boxes=    39 smallest split width=1/16
+n= 8 boxes=    57 smallest split width=1/32
+n= 9 boxes=    97 smallest split width=1/32
+n=10 boxes=   133 smallest split width=1/64
+n=11 boxes=   207 smallest split width=1/128
+n=12 boxes=   275 smallest split width=1/128
+n=13 boxes=   353 smallest split width=1/256
+n=14 boxes=   511 smallest split width=1/512
+n=15 boxes=   653 smallest split width=1/1024
+n=16 boxes=   897 smallest split width=1/1024
+n=17 boxes=  1311 smallest split width=1/4096
+n=18 boxes=  3261 smallest split width=1/32768
+rc=0

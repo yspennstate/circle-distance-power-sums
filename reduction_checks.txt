@@ -1,0 +1,9 @@
+reduction identities (coefficients, W = 1 + x^m L, the Section 5 identity): 102 exact random cases, n = 2..18
+regular 2-gon and square: potential exactly constant at 9 rational points of the circle (5 cases each)
+n = 19, R = 1, H = 0, b = 1000, a = 999, cos theta = 0.945817: W = -0.000415741 (exact, negative)
+  n = 17: L(1) = +0.0e+00, dL/dx(1) = -2.382555, -2m + csc^2(pi/n) = -2.382555
+  n = 18: L(1) = +2.2e-16, dL/dx(1) = -0.836563, -2m + csc^2(pi/n) = -0.836563
+  n = 19: L(1) = -4.4e-16, dL/dx(1) = +0.912111, -2m + csc^2(pi/n) = +0.912111
+  n = 20: L(1) = +1.1e-16, dL/dx(1) = +2.863458, -2m + csc^2(pi/n) = +2.863458
+  n = 30: L(1) = +0.0e+00, dL/dx(1) = +33.523131, -2m + csc^2(pi/n) = +33.523131
+all checks passed

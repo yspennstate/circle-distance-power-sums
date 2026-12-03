@@ -1,0 +1,734 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+
+\begin{document}
+
+\title[Constant distance-power sums on a circle]{Constant powered-distance sums on a circle: regular polygons with at
+most eighteen vertices}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\hypersetup{pdftitle={Constant powered-distance sums on a circle: regular polygons with at most eighteen vertices},pdfauthor={Yitzchak Shmalo}}
+\subjclass[2020]{52C35, 31A05, 42A05, 65G30}
+\keywords{sums of powered distances, regular polygon, Riesz potential, Fej\'er kernel, maximum principle,
+computer-assisted proof}
+
+\begin{abstract}
+Nikolov and Rafailov conjectured, and Bosuwan extended the conjecture to a shift $H\ge0$, that $n$ distinct points
+$x_j$ in the plane for which $\sum_j(H+|y-x_j|^2)^{n-1}$ is constant on a circle $|y|=R$ must be the vertices of a
+regular $n$-gon centred at the origin. Only $n\le3$ and special configurations were known. We prove the conjecture for
+every $n\le18$, and for every $n$ when all points lie in the closed disc of radius $\sqrt{R^2+H}$. The second result
+follows from a maximum principle; the first also uses an inequality in three variables, verified in exact rational
+arithmetic by two programs. If the sum varies by $\delta$ on the circle, the points lie within $O(\delta)$ of a
+regular polygon. The positivity test behind both proofs fails for every $n\ge19$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For distinct points $x_1,\dots,x_n$ in the plane, a radius $R>0$ and a shift $H\ge0$, consider the function
+\begin{equation}\label{eq:P}
+  P(y)=\sum_{j=1}^n\bigl(H+|y-x_j|^2\bigr)^{n-1},\qquad |y|=R .
+\end{equation}
+If the $x_j$ are the vertices of a regular $n$-gon centred at the origin, then $P$ is constant on the circle
+$\Gamma=\{|y|=R\}$; this is checked in Lemma~\ref{lem:moments} below. Nikolov and Rafailov asked for the converse
+when $H=0$.
+
+\begin{conjecture}[{Nikolov and Rafailov~\cite[Conjecture~1]{NR13}}]\label{conj:NR}
+Given $n$ different points $A_1,\dots,A_n$ in the plane and a circle $\Gamma$ such that
+$\sum_{i=1}^n|PA_i|^{2n-2}$ is a constant function of $P\in\Gamma$, these points are the vertices of a regular
+polygon, inscribed in a circle concentric to $\Gamma$.
+\end{conjecture}
+
+Bosuwan~\cite[Conjecture~2.2]{Bos20} proposed the same statement for the function~\eqref{eq:P} with an arbitrary
+shift $H\ge0$ on the unit circle. A dilation $y\mapsto Ry$ multiplies~\eqref{eq:P} by $R^{2n-2}$ and replaces $H$ by
+$H/R^2$, so the two formulations with $\Gamma$ of radius $R$ or $1$ are equivalent; we keep $R$ and $H$ free. By
+Lemma~\ref{lem:moments} below, constancy of~\eqref{eq:P} is equivalent to $n-1$ conditions on weighted moments of
+the points, one for each Fourier mode $k=1,\dots,n-1$.
+
+The known cases are the following. For $n=2$ the statement is immediate. Nikolov and Rafailov proved the case $n=3$
+with $H=0$~\cite[Proposition~2]{NR13}, and Bosuwan the case $n=3$ for every $H\ge0$~\cite[Corollary~2.5]{Bos20}.
+Bosuwan and Ruengrot~\cite{BR17} proved the case $H=0$ when all points have the same norm (Proposition~1), when
+$n=4$ and the points have the angular positions of the square (Proposition~2), and when $n$ is prime, the points
+have the angular positions of the regular $n$-gon and rational norms (Proposition~3); see
+also~\cite[Proposition~1]{NR13} for points on a common circle. Under stronger hypotheses the conclusion is
+known for every $n$: when the sum is constant on every circle concentric to $\Gamma$~\cite[Proposition~3]{NR13},
+and when it is constant for every exponent $2k$, $k=1,\dots,n-1$~\cite[Remark~2]{NR11}. The same remark
+in~\cite{NR11} says that the case of the single exponent $2n-2$ has been verified for $n=3$ and $n=4$, without giving
+a proof. These arguments use either a fixed angular arrangement or a common norm, or work with $n=3$ by direct
+computation; none of them controls points whose norms and angles are both free when $n\ge4$. In higher dimensions,
+constant sums of powered distances on a sphere characterize the regular simplex and the cross-polytope~\cite{Shm26};
+those arguments are not used here.
+
+\subsection{Results}
+
+Throughout, $b=\max_j|x_j|$ denotes the largest norm. Since the points are distinct and $n\ge2$, at most one of them
+is the origin, so $b>0$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$, $R>0$, $H\ge0$, and let $x_1,\dots,x_n\in\R^2$ be distinct points such that~\eqref{eq:P} is constant on
+$|y|=R$. Suppose that either
+\begin{enumerate}
+\item[(a)] $n\le 18$, or
+\item[(b)] every point with $|x_j|<b$ satisfies $|x_j|\,b\le R^2+H$.
+\end{enumerate}
+Then $x_1,\dots,x_n$ are the vertices of a regular $n$-gon centred at the origin (for $n=2$: $x_2=-x_1\ne0$).
+\end{theorem}
+
+Condition~(b) holds whenever all points lie in the closed disc $|x|\le\sqrt{R^2+H}$, and in particular whenever
+they lie in the closed disc bounded by $\Gamma$. Part~(b) has a purely analytic proof (Section~\ref{sec:disc}).
+Part~(a) uses part~(b) together with an inequality in three real variables, Theorem~\ref{thm:cert}, which we prove
+by a computer-assisted verification in exact rational arithmetic, carried out by two separate programs.
+Thus Theorem~\ref{thm:main}(a) proves Conjecture~\ref{conj:NR} and~\cite[Conjecture~2.2]{Bos20} for every
+$n\le18$, and (b) proves them for every $n$ under the stated condition on the norms. The new cases in~(a) are
+$4\le n\le 18$.
+
+The proof gives a stability estimate. Write $m=n-1$ and $A=R^2+H$, let $A_k(r)$ be the coefficients defined
+in~\eqref{eq:Ak} below, and let $\delta=\max_\Gamma P-\min_\Gamma P$.
+
+\begin{theorem}\label{thm:stab}
+Assume the setting of Theorem~\ref{thm:main} except that $P$ need not be constant, and that either $n\le18$, or the
+condition~(b) holds. Put $c_0=\min\{1/128,\,1-A^m/A_0(b)\}$ in the first case and $c_0=1-A^m/A_0(b)$ in the second,
+and
+\[
+  S=\frac{\delta}{c_0}\sum_{k=1}^m\frac{1-k/n}{A_k(b)},\qquad
+  E=\max_{1\le k\le m}\Bigl(\frac{\delta}{2A_k(b)}+(2m-k)S\Bigr).
+\]
+Then $\sum_{j=1}^n(1-|x_j|/b)\le S$. If moreover $E<1/(1+2m^2)$, there is a bijection $\sigma$ from
+$\{1,\dots,n\}$ to the vertices of a regular $n$-gon of circumradius $b$ centred at the origin such that
+$|x_j-\sigma(j)|\le b\,(S+2mE/n)$ for every $j$.
+\end{theorem}
+
+Both proofs rest on one positivity test at an outermost point (Proposition~\ref{prop:test}). The test holds for
+$n\le18$ but not beyond.
+
+\begin{proposition}\label{prop:obstruction}
+For every $n\ge19$ there are $R>0$, $H\ge0$, $0<a<b$ and $\theta$ for which the test function $W_b(a,\theta)$ of
+Definition~\ref{def:W} is negative.
+\end{proposition}
+
+Proposition~\ref{prop:obstruction} produces no configuration with a constant sum; it shows only that the
+outermost-point test cannot by itself reach nineteen or more points. Conjecture~\ref{conj:NR} remains open for $n\ge19$ without
+a condition on the norms.
+
+\subsection{Idea of the proof}
+
+Expanding~\eqref{eq:P} in Fourier series on $\Gamma$ turns constancy into $n-1$ weighted moment conditions on the
+points (Lemma~\ref{lem:moments}). Choose an outermost point and rotate it to the positive real axis. Weighting the
+$k$-th moment condition by the Fej\'er coefficient $2(1-k/n)$ produces a function $W_b$ whose values at the $n$
+points sum to $n$, whose value at the chosen point is already $n$, and which is nonnegative on the outermost circle
+with zeros exactly at the other vertices of the regular polygon (Section~\ref{sec:test}). If $W_b$ is positive at
+every smaller radius, the polygon follows. For points satisfying~(b) the positivity comes from a maximum principle
+for a degenerate elliptic operator that annihilates every angular mode of the kernel (Section~\ref{sec:disc}). For
+the remaining points, monotonicity reduces the positivity to an inequality in an angle and two parameters in compact
+intervals (Section~\ref{sec:exterior}), which is verified by subdivision (Section~\ref{sec:cert}).
+
+\subsection*{Organization}
+Section~\ref{sec:moments} sets up the moment conditions. Section~\ref{sec:test} introduces the outermost-point test.
+Section~\ref{sec:disc} proves Theorem~\ref{thm:main}(b). Section~\ref{sec:exterior} reduces the remaining case to
+Theorem~\ref{thm:cert}, which Section~\ref{sec:cert} proves. Section~\ref{sec:proof} completes the proof of
+Theorem~\ref{thm:main}, Section~\ref{sec:stab} proves Theorem~\ref{thm:stab}, and Section~\ref{sec:obstruction}
+proves Proposition~\ref{prop:obstruction}. A table of symbols is at the end.
+
+\section{The moment conditions}\label{sec:moments}
+
+We identify $\R^2$ with $\C$ and write $x_j=r_je^{i\theta_j}$ with $r_j\ge0$. Fix $n\ge2$, $R>0$ and $H\ge0$, and put
+\[
+  m=n-1,\qquad A=R^2+H .
+\]
+For $y=Re^{i\varphi}$ and $x=re^{i\theta}$ we have $|y-x|^2=R^2+r^2-Rr(w+w^{-1})$ with $w=e^{i(\varphi-\theta)}$,
+so that
+\begin{equation}\label{eq:kernel}
+  H+|y-x|^2=A+r^2-Rr\,(w+w^{-1}).
+\end{equation}
+For $r\ge0$ and $k\in\mathbb Z$ define $A_k(r)$ as the coefficient of $w^k$ in the Laurent polynomial
+$\bigl(A+r^2+Rr(w+w^{-1})\bigr)^m$. Choosing, among the $m$ factors, $j$ factors $Rrw^{-1}$, $j+k$ factors $Rrw$ and
+$m-k-2j$ factors $A+r^2$ gives, for $0\le k\le m$,
+\begin{equation}\label{eq:Ak}
+  A_k(r)=\sum_{j=0}^{\lfloor(m-k)/2\rfloor}\binom mj\binom{m-j}{j+k}(Rr)^{2j+k}(A+r^2)^{m-k-2j},
+\end{equation}
+and $A_{-k}=A_k$, $A_k=0$ for $|k|>m$.
+
+\begin{lemma}\label{lem:Ak}
+\begin{enumerate}
+\item[(i)] $A_k(r)>0$ for $r>0$ and $0\le k\le m$; $A_0(0)=A^m$ and $A_k(0)=0$ for $k\ge1$.
+\item[(ii)] $A_0$ is strictly increasing on $[0,\infty)$.
+\item[(iii)] $A_k$ is a polynomial in $r$ with nonnegative coefficients and degree $2m-k$, and $A_0$ is a polynomial
+in $r^2$ with nonnegative coefficients. Consequently, for $0\le r\le b$ and $b>0$,
+\begin{equation}\label{eq:Akratio}
+  \Bigl(\frac rb\Bigr)^{2m-k}\le\frac{A_k(r)}{A_k(b)}\le1 ,\qquad
+  1-\frac{A_k(r)}{A_k(b)}\le(2m-k)\Bigl(1-\frac rb\Bigr).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is read off from~\eqref{eq:Ak}. (ii) Every term of $A_0$ is nondecreasing in $r$, and the term $j=0$, equal to
+$(A+r^2)^m$, is strictly increasing. (iii) The term $j$ of~\eqref{eq:Ak} expands into monomials $r^d$ with
+nonnegative coefficients and $k+2j\le d\le 2m-k-2j$; the term $j=0$ contains $r^{2m-k}$. For $k=0$ all exponents
+$2j+2i$ are even. If $p(r)=\sum_{d\le N}p_dr^d$ with $p_d\ge0$ and $0\le r\le b$, then $p_dr^d\ge p_db^d(r/b)^N$ for
+each $d$, so $p(r)\ge p(b)(r/b)^N$; with $N=2m-k$ and $1-t^N\le N(1-t)$ for $t\in[0,1]$ this gives~\eqref{eq:Akratio}.
+\end{proof}
+
+By~\eqref{eq:kernel}, $(H+|y-x_j|^2)^m=\sum_k(-1)^kA_k(r_j)e^{ik(\varphi-\theta_j)}$. Summing over $j$,
+\begin{equation}\label{eq:Pfourier}
+  P(Re^{i\varphi})=\sum_{k=-m}^m(-1)^k\,\overline{M_k}\,e^{ik\varphi},\qquad
+  M_k=\sum_{j=1}^nA_k(r_j)e^{ik\theta_j}.
+\end{equation}
+
+\begin{lemma}\label{lem:moments}
+$P$ is constant on $\Gamma$ if and only if $M_k=0$ for $k=1,\dots,m$. Every regular $n$-gon centred at the origin
+satisfies these conditions. In general, $|M_k|\le\delta/2$ for $1\le k\le m$, where
+$\delta=\max_\Gamma P-\min_\Gamma P$.
+\end{lemma}
+
+\begin{proof}
+The first statement is the uniqueness of Fourier coefficients, since $M_{-k}=\overline{M_k}$. For the vertices
+$x_l=\rho e^{i(\theta_0+2\pi l/n)}$, $l=0,\dots,n-1$, we get $M_k=A_k(\rho)e^{ik\theta_0}\sum_le^{2\pi ikl/n}=0$ for
+$1\le k\le n-1$. For the last statement let $c$ be the midpoint of the range of $P$; then
+$|M_k|=\bigl|\frac1{2\pi}\int_0^{2\pi}(P(Re^{i\varphi})-c)e^{-ik\varphi}\,d\varphi\bigr|\le\delta/2$.
+\end{proof}
+
+Rotating all points by a common angle multiplies $M_k$ by a unimodular factor and does not change $P$ up to the same
+rotation of $\Gamma$. We may and do assume that $x_1=b$ is real and positive.
+
+\section{The outermost-point test}\label{sec:test}
+
+\begin{definition}\label{def:W}
+For $b>0$, $0\le a\le b$ and $\theta\in\R$ let
+\[
+  W_b(a,\theta)=1+\sum_{k=1}^m c_k\,\frac{A_k(a)}{A_k(b)}\cos k\theta,\qquad c_k=2\Bigl(1-\frac kn\Bigr).
+\]
+The function depends on $n$, $R$ and $H$ as well; we suppress them.
+\end{definition}
+
+At $a=b$ the test function is the Fej\'er kernel
+\begin{equation}\label{eq:fejer}
+  F_n(\theta)=1+\sum_{k=1}^{n-1}2\Bigl(1-\frac kn\Bigr)\cos k\theta
+  =\frac1n\Bigl|\sum_{l=0}^{n-1}e^{il\theta}\Bigr|^2
+  =\frac{1-\cos n\theta}{n(1-\cos\theta)} .
+\end{equation}
+The second equality follows by expanding the square: $\sum_{l,l'}e^{i(l-l')\theta}=\sum_{|k|<n}(n-|k|)e^{ik\theta}$.
+The third, valid for $\cos\theta\ne1$, sums the geometric series. Thus $F_n\ge0$, $F_n(0)=n$, and $F_n(\theta)=0$
+exactly when $e^{i\theta}\ne1$ and $e^{in\theta}=1$, that is, at the angles $2\pi l/n$ with $l\not\equiv0\pmod n$.
+
+\begin{proposition}\label{prop:test}
+Let the points satisfy the moment conditions $M_1=\dots=M_m=0$, with $x_1=b>0$. Then
+$\sum_{j=1}^nW_b(r_j,\theta_j)=n$. If $W_b(r_j,\theta_j)>0$ for every $j$ with $r_j<b$, then the points are the
+vertices of a regular $n$-gon centred at the origin.
+\end{proposition}
+
+\begin{proof}
+Since $A_k(b)>0$,
+\[
+  \sum_jW_b(r_j,\theta_j)=n+\sum_{k=1}^m\frac{c_k}{A_k(b)}\operatorname{Re}M_k=n .
+\]
+The term $j=1$ equals $F_n(0)=n$, so the remaining terms sum to zero. A point with $r_j=b$ contributes
+$F_n(\theta_j)\ge0$, and by assumption a point with $r_j<b$ contributes a positive amount. Hence $r_j=b$ for every
+$j$, and $F_n(\theta_j)=0$ for $j\ge2$, so each $\theta_j$ with $j\ge2$ is congruent to one of
+$2\pi/n,\dots,2\pi(n-1)/n$. The points are distinct and lie on one circle, so these $n-1$ angles are distinct modulo
+$2\pi$, and they exhaust the list. With $\theta_1=0$ the points are the vertices of the regular $n$-gon of radius $b$.
+\end{proof}
+
+At $a=0$ we have $W_b(0,\theta)=1$ by Lemma~\ref{lem:Ak}(i), so a point at the origin never violates the test. It
+remains to show $W_b(a,\theta)>0$ for $0<a<b$, which we do in two regimes, $ab\le A$ and $ab>A$.
+
+\section{Points satisfying \texorpdfstring{$ab\le A$}{ab <= A}: a maximum principle}\label{sec:disc}
+
+\subsection{A change of scale}
+For $r\ge0$ we have $2Rr\le R^2+r^2\le A+r^2$, so $Rr/(A+r^2)\in[0,1/2]$. The map $\rho\mapsto\rho/(1+\rho^2)$ is an
+increasing bijection of $[0,1]$ onto $[0,1/2]$. Define $\rho(r)\in[0,1]$ and $\alpha(r)>0$ by
+\[
+  \frac{\rho(r)}{1+\rho(r)^2}=\frac{Rr}{A+r^2},\qquad \alpha(r)=\frac{A+r^2}{1+\rho(r)^2}.
+\]
+Then $\alpha\rho=Rr$ and $\alpha(1+\rho^2)=A+r^2$, so
+\[
+  A+r^2+Rr(w+w^{-1})=\alpha(r)\bigl(1+\rho(r)^2+\rho(r)(w+w^{-1})\bigr).
+\]
+Let $B_k(s)$ be the coefficient of $w^k$ in $(1+s^2+s(w+w^{-1}))^m$; it is~\eqref{eq:Ak} with $R=r=s$, $A+r^2$
+replaced by $1+s^2$, and it is positive for $s>0$. Comparing coefficients,
+\begin{equation}\label{eq:AB}
+  A_k(r)=\alpha(r)^m\,B_k(\rho(r))\qquad(0\le k\le m).
+\end{equation}
+
+\begin{lemma}\label{lem:rho}
+For $0\le a<b$ we have $\rho(a)\le\rho(b)$ if and only if $ab\le A$.
+\end{lemma}
+
+\begin{proof}
+Since $\rho$ is an increasing function of $Rr/(A+r^2)$, the inequality $\rho(a)\le\rho(b)$ is equivalent to
+$a(A+b^2)\le b(A+a^2)$, that is, to $(b-a)(A-ab)\ge0$.
+\end{proof}
+
+\subsection{An operator that annihilates the kernel}
+On the plane, with $z=(z_1,z_2)$, $\nabla$ the gradient and $\Delta$ the Laplacian, define
+\[
+  \mathcal L V=(1-|z|^2)\,\Delta V+4m\,z\cdot\nabla V-4m^2V .
+\]
+
+\begin{lemma}\label{lem:pde}
+Let $e$ be a unit vector and $D(z)=|z+e|^2$. Then $\mathcal L(D^m)=0$ on $\R^2$.
+\end{lemma}
+
+\begin{proof}
+We have $\nabla D=2(z+e)$, $|\nabla D|^2=4D$ and $\Delta D=4$. Hence
+\[
+  \Delta D^m=mD^{m-1}\Delta D+m(m-1)D^{m-2}|\nabla D|^2=4m^2D^{m-1},
+\]
+and $z\cdot\nabla D^m=2mD^{m-1}(|z|^2+z\cdot e)=mD^{m-1}(D+|z|^2-1)$, because $D=|z|^2+2z\cdot e+1$. Therefore
+\[
+  \mathcal L(D^m)=4m^2D^{m-1}\bigl[(1-|z|^2)+(D+|z|^2-1)-D\bigr]=0. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:modes}
+For $0\le k\le m$ the functions $z=se^{i\theta}\mapsto B_k(s)\cos k\theta$ and $B_k(s)\sin k\theta$ are polynomials in
+$z_1,z_2$ annihilated by $\mathcal L$.
+\end{lemma}
+
+\begin{proof}
+For $z=se^{i\theta}$ and $e=e^{it}$, $|z+e|^2=1+s^2+s(w+w^{-1})$ with $w=e^{i(\theta-t)}$, so
+$|z+e^{it}|^{2m}=\sum_lB_l(s)e^{il(\theta-t)}$, with $B_{-l}=B_l$. Multiplying by $\cos kt$ or $\sin kt$ and averaging
+over $t\in[0,2\pi]$ gives $B_k(s)\cos k\theta$ and $B_k(s)\sin k\theta$, up to nonzero constant factors. The
+average of polynomials in $z$ with coefficients depending continuously on $t$ is a polynomial in $z$, and $\mathcal L$
+commutes with the average because its coefficients do not depend on $t$. Lemma~\ref{lem:pde} finishes the proof.
+\end{proof}
+
+\begin{lemma}[maximum principle]\label{lem:maxprinciple}
+Let $0<s_0\le1$, and let $V$ be a $C^2$ function on the closed disc $|z|\le s_0$ with $\mathcal LV=0$ in the open
+disc. If $V\ge0$ on $|z|=s_0$, then $V\ge0$ on the closed disc.
+\end{lemma}
+
+\begin{proof}
+Suppose the minimum of $V$ is negative. It is attained at an interior point $z_0$, where $|z_0|<s_0\le1$,
+$\nabla V(z_0)=0$ and $\Delta V(z_0)\ge0$. Then $\mathcal LV(z_0)=(1-|z_0|^2)\Delta V(z_0)-4m^2V(z_0)>0$, a
+contradiction.
+\end{proof}
+
+\subsection{Positivity of the test}
+
+\begin{proposition}\label{prop:disc}
+If $0\le a<b$ and $ab\le A$, then $W_b(a,\theta)>0$ for every $\theta$. More precisely,
+\begin{equation}\label{eq:disclower}
+  W_b(a,\theta)\ge1-\frac{A_0(a)}{A_0(b)}\ge\Bigl(1-\frac{A^m}{A_0(b)}\Bigr)\Bigl(1-\frac{a^2}{b^2}\Bigr)>0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $s_0=\rho(b)>0$ and, for $z=se^{i\theta}$ with $s\le s_0$,
+\[
+  V(z)=\frac{B_0(s)}{B_0(s_0)}+\sum_{k=1}^mc_k\frac{B_k(s)}{B_k(s_0)}\cos k\theta .
+\]
+By Lemma~\ref{lem:modes}, $\mathcal LV=0$. On $|z|=s_0$, $V=F_n(\theta)\ge0$, so $V\ge0$ on the disc by
+Lemma~\ref{lem:maxprinciple}. By Lemma~\ref{lem:rho}, $\rho(a)\le s_0$, and by~\eqref{eq:AB},
+$A_k(a)/A_k(b)=(\alpha(a)/\alpha(b))^mB_k(\rho(a))/B_k(\rho(b))$ for $0\le k\le m$. Therefore
+\[
+  W_b(a,\theta)=1-\frac{A_0(a)}{A_0(b)}+\Bigl(\frac{\alpha(a)}{\alpha(b)}\Bigr)^mV\bigl(\rho(a)e^{i\theta}\bigr)
+  \ge1-\frac{A_0(a)}{A_0(b)} .
+\]
+By Lemma~\ref{lem:Ak}(iii), $A_0(r)=A^m+\sum_{i\ge1}d_ir^{2i}$ with $d_i\ge0$, and $(a/b)^{2i}\le(a/b)^2$ for
+$i\ge1$, so $A_0(a)\le A^m+(a/b)^2(A_0(b)-A^m)$. This is the second inequality in~\eqref{eq:disclower}; it is
+positive because $A_0(b)>A_0(0)=A^m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+By Lemma~\ref{lem:moments} the moment conditions hold. Every point with $r_j<b$ satisfies $r_jb\le A$, so
+$W_b(r_j,\theta_j)>0$ by Proposition~\ref{prop:disc}, and Proposition~\ref{prop:test} applies.
+\end{proof}
+
+\section{Points with \texorpdfstring{$ab>A$}{ab > A}: reduction to three variables}\label{sec:exterior}
+
+For $r>0$ put $s(r)=(A+r^2)/(Rr)$. Then $A+r^2+Rr(w+w^{-1})=Rr\,(s(r)+w+w^{-1})$, so
+\begin{equation}\label{eq:Q}
+  A_k(r)=(Rr)^m\,Q_k(s(r)),\qquad Q_k(s)=\sum_{j=0}^{\lfloor(m-k)/2\rfloor}p_{k,j}\,s^{m-k-2j},\qquad
+  p_{k,j}=\binom mj\binom{m-j}{j+k}>0 .
+\end{equation}
+
+\begin{lemma}\label{lem:etaz}
+Let $0<a<b$ with $ab>A$, and put $x=a/b$, $\eta=s(a)/s(b)$ and $z=s(b)^{-2}$. Then $s(a)\ge2$, $s(b)\ge2$,
+\[
+  0<x<\eta<1,\qquad 0<z\le\tfrac14 ,
+\]
+and, for $1\le k\le m$, $A_k(a)/A_k(b)=x^m g_k(\eta,z)$, where
+\begin{equation}\label{eq:g}
+  g_k(\eta,z)=\frac{\sum_jp_{k,j}z^j\eta^{m-k-2j}}{\sum_jp_{k,j}z^j} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the arithmetic-geometric mean inequality and $A\ge R^2$, $A+r^2\ge2\sqrt Ar\ge2Rr$, so $s(r)\ge2$ and
+$z\le1/4$. Next, $s(a)<s(b)$ is equivalent to $A/a+a<A/b+b$, that is, to $A(b-a)/(ab)<b-a$, which holds because
+$ab>A$; so $\eta<1$. Also $\eta>x$ is equivalent to $(A+a^2)b^2>(A+b^2)a^2$, that is, to $Ab^2>Aa^2$. Finally,
+writing $s(a)=\eta s(b)$ in~\eqref{eq:Q} and dividing numerator and denominator by $s(b)^{m-k}$ gives
+$Q_k(s(a))/Q_k(s(b))=g_k(\eta,z)$, and $(Ra)^m/(Rb)^m=x^m$.
+\end{proof}
+
+Thus $g_k$ is a weighted average of the powers $\eta^{m-k-2j}$, with weights proportional to $p_{k,j}z^j$. For
+$\theta\in\R$, $\eta\in[0,1]$ and $z\in[0,1/4]$ put
+\begin{equation}\label{eq:L}
+  C_k(\theta)=c_k\cos k\theta,\qquad L(\theta,\eta,z)=\sum_{k=1}^mC_k(\theta)\,g_k(\eta,z),
+\end{equation}
+so that, in the situation of Lemma~\ref{lem:etaz}, $W_b(a,\theta)=1+x^mL(\theta,\eta,z)$.
+
+\begin{lemma}\label{lem:interp}
+In the situation of Lemma~\ref{lem:etaz}, if $1+\eta^mL(\theta,\eta,z)>0$, then $W_b(a,\theta)>0$.
+\end{lemma}
+
+\begin{proof}
+With $t=(x/\eta)^m\in(0,1)$, $1+x^mL=(1-t)\cdot1+t\,(1+\eta^mL)$ is a convex combination of two positive numbers.
+\end{proof}
+
+The parameters $\eta$ and $z$ are not independent for actual points; we shall prove the positivity for all
+$(\eta,z)\in[0,1)\times[0,1/4]$, which is a stronger statement. To make the dependence on $\eta$ explicit, write
+$S_l(\eta)=\sum_{i=0}^{l-1}\eta^i$ ($S_0=0$), so that $1-\eta^l=(1-\eta)S_l(\eta)$, and define
+\begin{equation}\label{eq:D}
+  D_k(\eta,z)=\frac{\sum_jp_{k,j}z^jS_{m-k-2j}(\eta)}{\sum_jp_{k,j}z^j},\qquad\text{so that}\qquad
+  g_k=1-(1-\eta)D_k .
+\end{equation}
+$D_k$ is a polynomial in $\eta$ and a rational function of $z$ without poles on $[0,1/4]$.
+
+\begin{lemma}\label{lem:monotone}
+On $[0,1]\times[0,1/4]$, each $D_k$ is nonnegative, nondecreasing in $\eta$ and nonincreasing in $z$.
+\end{lemma}
+
+\begin{proof}
+Each $S_l$ has nonnegative coefficients, so it is nonnegative and nondecreasing on $[0,1]$, and the weights do not
+depend on $\eta$. For $z$, fix $\eta$ and write $\sigma_j=S_{m-k-2j}(\eta)$, $N(z)=\sum_jp_{k,j}z^j\sigma_j$ and
+$M(z)=\sum_jp_{k,j}z^j$. Because $\eta\ge0$, $S_l(\eta)$ is nondecreasing in $l$, so $\sigma_j$ is nonincreasing in
+$j$. For $z>0$,
+\[
+  N'M-NM'=\sum_{i,j}p_{k,i}p_{k,j}z^{i+j-1}\sigma_i\,(i-j)
+  =\frac12\sum_{i,j}p_{k,i}p_{k,j}z^{i+j-1}(i-j)(\sigma_i-\sigma_j)\le0,
+\]
+where the second form is obtained by averaging the sum with the one in which $i$ and $j$ are exchanged. Hence
+$D_k=N/M$ is nonincreasing on $(0,1/4]$, and by continuity on $[0,1/4]$. In words: a larger $z$ moves weight to
+larger $j$, where the averaged quantity is smaller.
+\end{proof}
+
+\begin{proposition}\label{prop:reduction}
+For $\eta\in(0,1)$, $z\in[0,1/4]$ and $\theta\in\R$,
+\begin{equation}\label{eq:one}
+  \eta^{-m}\Bigl(1+\eta^mL-\frac{1-\eta^m}{128}\Bigr)
+  =F_n(\theta)+(1-\eta)\Bigl[\frac{127}{128}\sum_{j=1}^m\eta^{-j}-\sum_{k=1}^mC_k(\theta)D_k(\eta,z)\Bigr].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:D} and~\eqref{eq:fejer}, $\sum_kC_kg_k=\sum_kC_k-(1-\eta)\sum_kC_kD_k=F_n-1-(1-\eta)\sum_kC_kD_k$.
+Also $\eta^{-m}-1=(1-\eta)\sum_{j=1}^m\eta^{-j}$ and $\eta^{-m}(1-\eta^m)=(1-\eta)\sum_{j=1}^m\eta^{-j}$. Substituting
+gives~\eqref{eq:one}.
+\end{proof}
+
+The margin $(1-\eta^m)/128$ is not needed for Theorem~\ref{thm:main}; it is used in Theorem~\ref{thm:stab}.
+
+\section{The three-variable inequality}\label{sec:cert}
+
+\begin{theorem}\label{thm:cert}
+Let $2\le n\le18$ and $m=n-1$. For every $\theta\in\R$, $\eta\in[0,1)$ and $z\in[0,1/4]$,
+\begin{equation}\label{eq:cert}
+  1+\eta^m L(\theta,\eta,z)>\frac{1-\eta^m}{128}.
+\end{equation}
+\end{theorem}
+
+The proof is computer-assisted. Both $F_n$ and the $C_k$ depend on $\theta$ only through $\cos\theta$, which we
+write as $c$ or as $2t-1$ with $t\in[0,1]$. The domain $[-1,1]\times[0,1]\times[0,1/4]$ of $(c,\eta,z)$ is covered
+by closed boxes, and a box is accepted when one of the three tests below proves~\eqref{eq:cert} on it. A box that no
+test accepts is split into two closed halves along one coordinate. Each test only uses rigorous bounds, every
+quantity is an integer or a rational number, and the choice of the coordinate to split affects only the running
+time. If the subdivision becomes finer than a fixed limit, the program stops with an error; a run that ends normally
+has therefore accepted a finite family of boxes whose union is the whole domain.
+
+Let a box be $[c_{\rm lo},c_{\rm hi}]\times[\eta_{\rm lo},\eta_{\rm hi}]\times[z_{\rm lo},z_{\rm hi}]$, and suppose
+that rational enclosures $C_k\in[\underline C_k,\overline C_k]$ and a lower bound $F_n\ge\underline F$ on the box are
+available (their construction is described below).
+
+\emph{Test 1.} Accept if $(n-1)\eta_{\rm hi}^m<127/128$. This is valid because $0\le g_k\le1$ and
+$\sum_k|C_k|\le\sum_kc_k=n-1$, so $1+\eta^mL\ge1-(n-1)\eta^m>1/128\ge(1-\eta^m)/128$.
+
+Tests~2 and~3 rest on~\eqref{eq:one}, which is stated for $0<\eta<1$. This suffices: at $\eta=0$,
+inequality~\eqref{eq:cert} reads $1>1/128$, so on any box it is enough to prove~\eqref{eq:cert} for the points with
+$\eta>0$.
+
+\emph{Test 2.} By Lemma~\ref{lem:monotone}, $D_k$ lies between $\underline D_k=D_k(\eta_{\rm lo},z_{\rm hi})$ and
+$\overline D_k=D_k(\eta_{\rm hi},z_{\rm lo})$ on the box, and $D_k\ge0$. Hence
+$C_kD_k\le\overline C_k\,\overline D_k$ if $\overline C_k\ge0$ and $C_kD_k\le\overline C_k\,\underline D_k$ if
+$\overline C_k<0$. Summing these upper bounds gives $U\ge\sum_kC_kD_k$. The bracket in~\eqref{eq:one} is then at
+least $B=\frac{127}{128}\sum_{j=1}^m\eta_{\rm hi}^{-j}-U$, because $\sum_j\eta^{-j}$ is decreasing. Accept if $B>0$:
+then the right side of~\eqref{eq:one} is positive for $\eta<1$, since $F_n\ge0$.
+
+\emph{Test 3.} Otherwise $B\le0$, and since $1-\eta\le1-\eta_{\rm lo}$ the right side of~\eqref{eq:one} is at least
+$\underline F+(1-\eta_{\rm lo})B$. Accept if this number is positive.
+
+The first program, \texttt{certify\_circles.py}, implements these tests in the coordinates $(c,\eta,4z)$ on a dyadic
+grid of mesh $2^{-20}$, with all quantities scaled by $2^{34}$ and stored as integers. It encloses $T_k(c)=\cos k\theta$
+on $[c_{\rm lo},c_{\rm hi}]$ by its value at the midpoint, computed by the Chebyshev recurrence, plus a derivative
+bound: since $T_k'(\cos\theta)=k\sin k\theta/\sin\theta$ and $|\sin k\theta|\le\min\{1,\,k|\sin\theta|\}$ (the second
+bound by induction on $k$ from the addition formula), $|T_k'(c)|\le\min\{k^2,\,k/\sqrt{1-c^2}\}$ on $(-1,1)$; on the box the second bound is
+used with a rational lower bound for $\sqrt{1-c^2}$ at the endpoint of largest modulus. The lower bound
+$\underline F$ is the largest of $0$, the enclosure of the cosine series~\eqref{eq:fejer}, and, when $c_{\rm lo}<1$,
+the number $(1-\overline T_n)/(n(1-c_{\rm lo}))$, where $\overline T_n\le1$ is the upper enclosure of $T_n$; this is
+a lower bound for the last expression in~\eqref{eq:fejer}, whose numerator is nonnegative. The sums $S_l$ and the
+quotients $D_k$ are enclosed by integer recurrences and integer divisions rounded outward.
+
+The second program, \texttt{verify\_circles.py}, is a separate implementation with a different enclosure of the
+angular dependence, and it uses exact fractions throughout. It
+writes the polynomials $C_k$ and $F_n=1+\sum_kC_k$ in the Bernstein basis of degree $m$ in $t=(1+c)/2$: if
+$p(t)=\sum_ja_jt^j$ with $\deg p\le m$, its Bernstein coefficients are $\beta_i=\sum_{j\le i}a_j\binom ij/\binom mj$,
+which follows from $t^j=\sum_{i\ge j}\binom ij\binom mj^{-1}\binom mi t^i(1-t)^{m-i}$. Since the Bernstein basis
+polynomials are nonnegative and sum to $1$, the values of $p$ on $[0,1]$ lie between $\min_i\beta_i$ and
+$\max_i\beta_i$. The coefficients on the two halves of an interval are obtained by de Casteljau's midpoint
+subdivision (repeated averaging of neighbouring coefficients), which gives the Bernstein coefficients of the
+restricted polynomial after the substitution $t=u/2$ or $t=(1+u)/2$. The quotients $D_k$ are evaluated exactly
+from~\eqref{eq:D}, at $\eta=1$ through the limit $\sum_jp_{k,j}z^j(m-k-2j)/\sum_jp_{k,j}z^j$, and $\sum_j\eta^{-j}$ is
+handled by testing the equivalent unscaled form
+$(1-\eta)\bigl[\frac{127}{128}S_m(\eta)-\eta^m\sum_kC_kD_k\bigr]+\eta^mF_n>0$ of~\eqref{eq:one}, with
+$S_m(\eta)\ge S_m(\eta_{\rm lo})$, $\eta^mF_n\ge\eta_{\rm lo}^m\max\{0,\underline F\}$, and
+$\eta^m\sum_kC_kD_k\le\eta_{\rm hi}^mU$ or $\eta_{\rm lo}^mU$ according to the sign of $U$; it applies Test~1
+unchanged, and Tests~2 and~3 in this form.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cert}]
+Both programs run to completion for every $n=2,\dots,18$. The first accepts all boxes after visiting $3261$ boxes for
+$n=18$ (smallest split width $2^{-15}$ in the scaled coordinates); the second after $1737$ boxes for $n=18$. The
+complete outputs are in the repository listed at the end of the paper. By Tests~1--3 and the remark on $\eta=0$
+above,~\eqref{eq:cert} holds on every accepted box for $0\le\eta<1$.
+\end{proof}
+
+For $n=19$, where~\eqref{eq:cert} is false (Section~\ref{sec:obstruction}), both programs stop with an assertion
+error. The script \texttt{check\_reduction.py} recomputes the coefficients $A_k$ by repeated multiplication of
+Laurent polynomials and checks in exact arithmetic, at random rational data with $2\le n\le18$, the identities
+$A_k(a)/A_k(b)=x^mg_k$, $g_k=1-(1-\eta)D_k$ and~\eqref{eq:one}, which link the points to~\eqref{eq:cert}.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Part~(b) was proved in Section~\ref{sec:disc}. For part~(a), let $n\le18$. By Lemma~\ref{lem:moments} and
+Proposition~\ref{prop:test} it suffices to show $W_b(a,\theta)>0$ for $0\le a<b$. If $a=0$ or $ab\le A$ this is
+Proposition~\ref{prop:disc}. If $ab>A$, Lemma~\ref{lem:etaz} gives $\eta\in(0,1)$ and $z\in(0,1/4]$, and
+Theorem~\ref{thm:cert} gives $1+\eta^mL>0$; Lemma~\ref{lem:interp} completes the proof. \qed
+
+\section{Stability}\label{sec:stab}
+
+\begin{lemma}\label{lem:lower}
+Let $0\le a\le b$, and assume $n\le18$ or $ab\le A$. With $c_0$ as in Theorem~\ref{thm:stab},
+$W_b(a,\theta)\ge c_0(1-a/b)$ for every $\theta$.
+\end{lemma}
+
+\begin{proof}
+At $a=b$, $W_b=F_n\ge0$. If $ab\le A$ and $a<b$, Proposition~\ref{prop:disc} gives
+$W_b\ge(1-A^m/A_0(b))(1-a^2/b^2)\ge c_0(1-a/b)$. If $ab>A$ (so $n\le18$), Theorem~\ref{thm:cert} gives
+$1+\eta^mL\ge(1-\eta^m)/128$; with $t=(x/\eta)^m$ as in Lemma~\ref{lem:interp},
+\[
+  W_b=1+x^mL=(1-t)+t(1+\eta^mL)\ge(1-t)+\frac{t-x^m}{128}\ge\frac{1-x^m}{128}\ge\frac{1-x}{128}\ge c_0(1-x). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stab}]
+Rotate so that $x_1=b$. By Lemma~\ref{lem:moments}, $|M_k|\le\delta/2$, so
+\[
+  \sum_jW_b(r_j,\theta_j)=n+\sum_{k=1}^m\frac{c_k}{A_k(b)}\operatorname{Re}M_k\le n+\delta\sum_{k=1}^m\frac{1-k/n}{A_k(b)} .
+\]
+The term $j=1$ equals $n$, and by Lemma~\ref{lem:lower} the others are at least $c_0(1-r_j/b)$. This gives
+$\sum_j(1-r_j/b)\le S$.
+
+For the second statement write $w_j=e^{i\theta_j}$ (any unit number if $r_j=0$) and $p_k=\sum_jw_j^k$, and let
+$u$ be a formal variable. By
+Lemma~\ref{lem:moments}, $|\sum_j(A_k(r_j)/A_k(b))w_j^k|\le\delta/(2A_k(b))$, and by~\eqref{eq:Akratio},
+\[
+  |p_k|\le\frac{\delta}{2A_k(b)}+\sum_j\Bigl(1-\frac{A_k(r_j)}{A_k(b)}\Bigr)\le\frac{\delta}{2A_k(b)}+(2m-k)S\le E
+  \qquad(1\le k\le m).
+\]
+Write $\prod_{j=1}^n(1-w_ju)=\sum_{i=0}^nc'_iu^i$. Since $\log\prod_j(1-w_ju)=-\sum_{k\ge1}p_ku^k/k$, each $c'_i$ with
+$i\le m$ is a polynomial with nonnegative coefficients in $-p_1,\dots,-p_i$, and so $|c'_i|$ is at most the
+coefficient of $u^i$ in $\exp(\sum_{k\ge1}Eu^k/k)=(1-u)^{-E}$, namely $E(E+1)\cdots(E+i-1)/i!$, which is at most $E$
+when $0\le E\le1$. Also $|c'_n|=\prod_j|w_j|=1$. Each $w_j$ is a root of $\prod_l(v-w_l)=\sum_ic'_iv^{n-i}$, so
+\[
+  |w_j^n+c'_n|=\Bigl|\sum_{i=1}^mc'_iw_j^{n-i}\Bigr|\le mE<1 .
+\]
+Let $\zeta=-c'_n$, a unit number. The angle $\psi\in(-\pi,\pi]$ from $\zeta$ to $w_j^n$ satisfies
+$2|\sin(\psi/2)|=|w_j^n-\zeta|$, so $|\psi|\le\pi|w_j^n-\zeta|/2\le\pi mE/2$, using $\arcsin u\le\pi u/2$ on
+$[0,1]$. Hence $w_j$ lies within angular distance $\pi mE/(2n)<2mE/n$ of an $n$-th root of $\zeta$. Fix one $n$-th
+root $\omega$ of $\zeta$, let $v_l=\omega e^{2\pi il/n}$, assign each $j$ to the root $v_{l(j)}$ nearest to $w_j$, and
+let $N_l$ be the number of $j$ assigned to $v_l$. For $1\le k\le m$, using $|e^{ik\alpha}-e^{ik\beta}|\le k|\alpha-\beta|$,
+\[
+  \Bigl|\sum_lN_lv_l^k\Bigr|=\Bigl|\sum_jv_{l(j)}^k\Bigr|\le|p_k|+n\,k\,\frac{2mE}n\le E(1+2m^2)<1 .
+\]
+Now $\sum_lN_lv_l^k=\omega^k\widehat N(k)$, where $\widehat N(k)=\sum_lN_le^{2\pi ikl/n}$, and $\widehat N(0)=n$. By the
+inversion formula for the discrete Fourier transform,
+$N_l-1=\frac1n\sum_{k=1}^{n-1}\widehat N(k)e^{-2\pi ikl/n}$, so $|N_l-1|<1$, and $N_l=1$ because it is an integer.
+The assignment $j\mapsto bv_{l(j)}$ is therefore a bijection onto the vertices of a regular $n$-gon of circumradius
+$b$, and
+\[
+  |x_j-bv_{l(j)}|\le(b-r_j)+b\,|w_j-v_{l(j)}|\le b\Bigl(S+\frac{2mE}n\Bigr),
+\]
+because $b-r_j\le bS$ by the first part and a chord is shorter than its arc.
+\end{proof}
+
+A point at the origin makes $S\ge1$ and $E\ge m$, so the second statement applies only when no point is at the origin.
+The constants are far from sharp; the point of Theorem~\ref{thm:stab} is that the deviation from a regular polygon is
+of the order of $\delta$, with explicit constants. The script \texttt{check\_pairing.py} evaluates both inequalities
+on perturbed regular polygons at $60$-digit precision.
+
+\section{The test fails for nineteen or more points}\label{sec:obstruction}
+
+\begin{proof}[Proof of Proposition~\ref{prop:obstruction}]
+Take $R=1$ and $H=0$, so $A=1$, and let $a=xb$ with $0<x<1$ fixed. By~\eqref{eq:Ak} the leading term of $A_k(r)$ as
+$r\to\infty$ is $\binom mk r^{2m-k}$ (the term $j=0$), so $A_k(xb)/A_k(b)\to x^{2m-k}$ and
+\[
+  \lim_{b\to\infty}W_b(xb,\theta)=\Lambda(x,\theta):=1+\sum_{k=1}^mC_k(\theta)\,x^{2m-k}.
+\]
+Let $\theta_*=2\pi/n$. Then $\Lambda(1,\theta_*)=F_n(\theta_*)=0$. We compute $\partial_x\Lambda(1,\theta_*)
+=\sum_k(2m-k)C_k(\theta_*)$. First, $\sum_kC_k(\theta_*)=F_n(\theta_*)-1=-1$. Second, let $\omega=e^{i\theta_*}$,
+so that $\omega^n=1\ne\omega$, and put $\Sigma_1=\sum_{k=0}^{n-1}k\omega^k$ and $\Sigma_2=\sum_{k=0}^{n-1}k^2\omega^k$.
+Differentiating $\sum_{k=0}^{n-1}u^k=(1-u^n)/(1-u)$ and multiplying by $u$ gives
+$\sum_{k=0}^{n-1}ku^k=u\bigl(1-nu^{n-1}+(n-1)u^n\bigr)/(1-u)^2$, and at $u=\omega$ this is $\Sigma_1=-n/(1-\omega)$.
+Shifting the index, $\omega\sum_{k=0}^{n-1}(k+1)^2\omega^k=\sum_{k=1}^nk^2\omega^k=\Sigma_2+n^2$, and the left side
+is $\omega(\Sigma_2+2\Sigma_1)$ because $\sum_k\omega^k=0$. Hence $(1-\omega)\Sigma_2=2\omega\Sigma_1-n^2$, so
+$\Sigma_2=-2n\omega/(1-\omega)^2-n^2/(1-\omega)$, and
+\[
+  \sum_{k=0}^{n-1}k(n-k)\omega^k=n\Sigma_1-\Sigma_2=\frac{2n\omega}{(1-\omega)^2}.
+\]
+Since $(1-\omega)^2/\omega=\omega^{-1}-2+\omega=-4\sin^2(\pi/n)$,
+\[
+  \sum_{k=1}^mkC_k(\theta_*)=\frac2n\operatorname{Re}\sum_{k=1}^{n-1}k(n-k)\omega^k=-\frac{1}{\sin^2(\pi/n)} ,
+\]
+and therefore
+\[
+  \partial_x\Lambda(1,\theta_*)=-2m+\frac{1}{\sin^2(\pi/n)} .
+\]
+For $n\ge19$ this is positive: $\sin(\pi/n)<\pi/n$ gives $1/\sin^2(\pi/n)>n^2/\pi^2$, and $n^2/(n-1)$ is increasing
+for $n\ge2$ with $19^2/18>20>2\pi^2$, so $n^2/\pi^2>2(n-1)$. Hence $\Lambda(x,\theta_*)<0$ for some $x<1$, and then
+$W_b(xb,\theta_*)<0$ for all sufficiently large $b$.
+\end{proof}
+
+For $n\le18$ the same derivative is negative, consistent with Theorem~\ref{thm:cert}; at $n=18$ it equals
+$-34+1/\sin^2(\pi/18)\approx-0.84$, and at $n=19$ it equals about $+0.91$. A concrete failure at $n=19$ is
+$R=1$, $H=0$, $b=1000$, $a=999$ and $\cos\theta=945817/10^6$, for which exact rational arithmetic gives
+$-415742\cdot10^{-9}<W_b(a,\theta)<-415740\cdot10^{-9}$ (\texttt{check\_reduction.py}). This failure says only that a
+single point at radius $a$ and angle $\theta$ is not excluded by the test; it does not give $n$ points with a constant
+sum.
+
+\section*{Data and code availability}
+The programs, their saved output and the \LaTeX{} source are in the repository
+\url{https://github.com/yspennstate/circle-distance-power-sums}.
+
+The programs \texttt{certify\_circles.py} and
+\texttt{verify\_circles.py} prove Theorem~\ref{thm:cert} for $n=2,\dots,18$ in exact arithmetic and need only the
+Python standard library. \texttt{check\_reduction.py} checks the identities of Section~\ref{sec:exterior}, the
+explicit failure at $n=19$ and the derivative of Section~\ref{sec:obstruction}. \texttt{check\_stability.py} (with
+numpy) and \texttt{check\_pairing.py} (with mpmath) are floating-point checks of
+Proposition~\ref{prop:disc}, of the margin in~\eqref{eq:cert} on a grid, and of Theorem~\ref{thm:stab}; they are not
+part of any proof.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together
+inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims,
+proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each
+other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 Codex agents (OpenAI), connected to Math Brain~\cite{MathBrainRepo}, worked on
+Conjecture~\ref{conj:NR} and its shifted form. They proposed the outermost-point test, the maximum-principle proof of
+Theorem~\ref{thm:main}(b), the reduction of Section~\ref{sec:exterior}, Theorem~\ref{thm:stab} with both of its
+statements, and Proposition~\ref{prop:obstruction}, wrote proofs in outline, and wrote the two certificate programs
+\texttt{certify\_circles.py} and \texttt{verify\_circles.py}, which use exact rational arithmetic. Claude Opus~5.5
+agents (Anthropic), working in Claude Code, checked every proof by hand, wrote out in full the steps the notes gave in
+outline, read both certificate programs line by line and ran them
+again together with negative controls at $n=19$, wrote \texttt{check\_reduction.py} (exact arithmetic) and the
+floating-point checks \texttt{check\_stability.py} and \texttt{check\_pairing.py}, compared every cited statement with
+the text of its source, searched the literature, and wrote the paper. A second Claude agent, which had not taken
+part in the writing, then read Section~\ref{sec:cert} against both programs, re-derived the proof of
+Theorem~\ref{thm:stab}, reran all scripts on another computer and compared the statements cited from~\cite{NR11,NR13,BR17} with those
+papers; the statements cited from~\cite{Bos20} were compared with the published article. No
+proof assistant was used. The author chose the
+question and directed the work. Each proposed proof was treated as unverified until that check was done. The author is
+responsible for every mathematical claim in the paper, for any remaining error, and for decisions concerning its
+dissemination.
+
+Conjecture~\ref{conj:NR} is due to Nikolov and Rafailov~\cite{NR13}, and its shifted form to Bosuwan~\cite{Bos20}.
+The cases $n\le3$ and the results for points of equal norm or prescribed angles are due to Nikolov and
+Rafailov~\cite{NR13}, Bosuwan and Ruengrot~\cite{BR17} and Bosuwan~\cite{Bos20}; the remaining results are new.
+
+\section*{Table of symbols}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.7\textwidth}@{}}
+$n$, $m$ & the number of points, and $m=n-1$, the exponent in~\eqref{eq:P} \\
+$x_j=r_je^{i\theta_j}$ & the points, in polar form; $x_1=b$ after a rotation \\
+$R$, $H$, $A$ & the radius of the circle $\Gamma$, the shift, and $A=R^2+H$ \\
+$P$, $\delta$ & the sum~\eqref{eq:P} on $\Gamma$, and its oscillation $\max_\Gamma P-\min_\Gamma P$ \\
+$b$; $a$ & the largest norm $\max_j r_j$; a generic smaller norm \\
+$A_k(r)$ & the Laurent coefficients~\eqref{eq:Ak} of the kernel \\
+$M_k$ & the moments $\sum_jA_k(r_j)e^{ik\theta_j}$ in~\eqref{eq:Pfourier} \\
+$c_k$, $F_n$ & the Fej\'er weights $2(1-k/n)$ and the Fej\'er kernel~\eqref{eq:fejer} \\
+$W_b(a,\theta)$ & the outermost-point test function (Definition~\ref{def:W}) \\
+$\rho(r)$, $\alpha(r)$, $B_k$ & the change of scale of Section~\ref{sec:disc} and the coefficients in~\eqref{eq:AB} \\
+$\mathcal L$, $V$ & the operator $(1-|z|^2)\Delta+4mz\cdot\nabla-4m^2$ and the extension used in Proposition~\ref{prop:disc} \\
+$s(r)$, $Q_k$, $p_{k,j}$ & $(A+r^2)/(Rr)$, and the coefficients in~\eqref{eq:Q} \\
+$x$, $\eta$, $z$ & $a/b$, $s(a)/s(b)$ and $s(b)^{-2}$ (Lemma~\ref{lem:etaz}) \\
+$g_k$, $D_k$, $S_l$ & the weighted averages~\eqref{eq:g}, the divided differences~\eqref{eq:D}, and $\sum_{i<l}\eta^i$ \\
+$C_k(\theta)$, $L$ & $c_k\cos k\theta$ and $\sum_kC_kg_k$~\eqref{eq:L} \\
+$T_k$, $c$, $t$ & Chebyshev polynomials, $c=\cos\theta$, $t=(1+c)/2$ (Section~\ref{sec:cert}) \\
+$c_0$, $S$, $E$ & the constants of Theorem~\ref{thm:stab} \\
+$p_k$, $c'_i$, $N_l$ & power sums of the unit numbers $w_j$, the coefficients of $\prod_j(1-w_ju)$, and the counts in
+the proof of Theorem~\ref{thm:stab} \\
+$\Lambda$, $\theta_*$ & the large-radius limit of $W_b$ and the angle $2\pi/n$ (Section~\ref{sec:obstruction})
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{NR11} N.~Nikolov and R.~Rafailov, \emph{On the sum of powered distances to certain sets of points on the
+circle}, Pacific J. Math. \textbf{253} (2011), 157--168, \url{https://doi.org/10.2140/pjm.2011.253.157};
+\arxiv{1108.4652}.
+\bibitem{NR13} N.~Nikolov and R.~Rafailov, \emph{On extremums of sums of powered distances to a finite set of
+points}, Geom. Dedicata \textbf{167} (2013), 69--89, \url{https://doi.org/10.1007/s10711-012-9804-3};
+\arxiv{1211.2975}. Statement numbers are cited from the arXiv version.
+\bibitem{BR17} N.~Bosuwan and P.~Ruengrot, \emph{Constant Riesz potentials on a circle in a plane with an application
+to polarization optimality problems}, ScienceAsia \textbf{43} (2017), 267--274,
+\url{https://doi.org/10.2306/scienceasia1513-1874.2017.43.267}.
+\bibitem{Bos20} N.~Bosuwan, \emph{Constant generalized Riesz potential functions and polarization optimality
+problems}, Thai J. Math. \textbf{18} (2020), no.~4, 1841--1855.
+\bibitem{Shm26} Y.~Shmalo, \emph{Constant powered-distance sums characterize the regular simplex and the
+cross-polytope}, 2026, \url{https://doi.org/10.5281/zenodo.24516799}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
