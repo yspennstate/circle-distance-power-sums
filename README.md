@@ -1,6 +1,6 @@
 # Constant powered-distance sums on a circle: regular polygons with at most eighteen vertices
 
-Yitzchak Shmalo, December 2026.
+Yitzchak Shmalo, December 2026. Zenodo: https://doi.org/10.5281/zenodo.24787840
 
 Nikolov and Rafailov conjectured (Bosuwan later allowed a shift H >= 0) that if n distinct points x_j in the plane
 make sum_j (H + |y - x_j|^2)^(n-1) constant on the circle |y| = R, then they are the vertices of a regular n-gon
